@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/usuarios.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="page-header">
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+                <a href="index.html" class="back-link">← Volver</a>
+                <h2>Gestión de Usuarios</h2>
+            </div>
+            <a href="./registro.html" class="btn btn-primary">➕ Nuevo usuario</a>
+        </div>
+
+        <div id="mensaje" class="mensaje"></div>
+
+        <div class="card" style="margin-bottom:1rem;">
+            <div class="search-bar">
+                <input type="text" id="busqueda" placeholder="Buscar por ID o correo..."/>
+                <button class="btn btn-primary" onclick="buscarUsuario()">🔍 Buscar</button>
+                <button class="btn btn-secondary" onclick="cargarUsuarios()">🔄 Ver todos</button>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Ap. Paterno</th>
+                        <th>Correo</th>
+                        <th>Rol</th>
+                        <th style="text-align:center;">Estado</th>
+                        <th style="text-align:center;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaUsuarios">
+                    <tr><td colspan="7" class="table-empty">Cargando usuarios...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="modalEliminar" class="modal-overlay">
+        <div class="modal-box">
+            <p>¿Eliminar este usuario?</p>
+            <p class="sub">Esta acción no se puede deshacer.</p>
+            <div class="modal-actions">
+                <button class="btn btn-danger" onclick="confirmarEliminar()">Sí, eliminar</button>
+                <button class="btn btn-secondary" onclick="cerrarModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/usuarios.js"></script>
+</body>
+</html>

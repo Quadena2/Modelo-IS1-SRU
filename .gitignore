@@ -3,7 +3,7 @@
 env/
 venv/
 
-# Variables de entorno (contiene contraseñas — NUNCA subir)
+# Variables de entorno
 .env
 
 # Python

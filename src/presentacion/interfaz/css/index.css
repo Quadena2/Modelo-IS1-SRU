@@ -1,0 +1,29 @@
+.index-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+.index-logo     { font-size: 2rem; font-weight: 800; color: var(--color-primary); margin-bottom: 0.5rem; }
+.index-subtitle { color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 2.5rem; }
+.index-grid     { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; width: 100%; max-width: 640px; }
+.index-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    padding: 1.5rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+.index-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.index-card .icon  { font-size: 2rem; }
+.index-card .label { font-weight: 600; font-size: 0.9rem; }
+.index-card .desc  { font-size: 0.75rem; color: var(--color-text-muted); }
