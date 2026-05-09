@@ -1,0 +1,23 @@
+# Entorno virtual
+.venv/
+env/
+venv/
+
+# Variables de entorno (contiene contraseñas — NUNCA subir)
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-project
+
+# SQLAlchemy / BD locales
+*.db
+*.sqlite3
