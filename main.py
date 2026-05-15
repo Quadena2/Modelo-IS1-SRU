@@ -1,55 +1,40 @@
-from contextlib import asynccontextmanager
 from fastapi import FastAPI
-from starlette.middleware.cors import CORSMiddleware
-from starlette.responses import FileResponse, RedirectResponse
-from starlette.staticfiles import StaticFiles
+from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
 
-
-#   ----    DB  ----
 from src.compartidos.config.database import engine, Base
-
-
-#   -----   Importacion de Ruts
-from src.presentacion.rutas.usuario_ruta import router as usuario_ruta
-from src.presentacion.rutas.rol_ruta import router as rol_ruta
-
-
-#   ------- Importacion de Modelos ---
 from src.datos.modelos.usuario_modelo import Usuario
 from src.datos.modelos.rol_modelo import Rol
+from src.datos.modelos.password_reset_modelo import PasswordReset
 
-#   ------- fin de Importacion de Modelos
+# importacion de rutas
+from src.presentacion.rutas.auth_ruta import router as auth_router
+from src.presentacion.rutas.perfil_rutas import router as perfil_router
+from src.presentacion.rutas.rol_ruta import router as rol_router
+from src.presentacion.rutas.admin_ruta import router as admin_router
 
+Base.metadata.create_all(bind=engine)
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    Base.metadata.create_all(bind=engine)
-    yield
+app = FastAPI(title="Sistema IS1")
 
-app = FastAPI(
-    title="Sistema de Reportes",
-    version="1.0.0",
-    description="API REST para gestion de usuarios con roles",
-    lifespan=lifespan
-)
-
-# CORS, permite que el html se comunique con la API
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],    # en produccion cambiar al dominio real
+    allow_origins=[
+        "http://127.0.0.1:8000",
+        "http://localhost:8000",
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-# auntar a la carpta html
-app.mount("/interfaz", StaticFiles(directory="src/presentacion/interfaz"), name="interfaz")
 
-# registrar ruta
-app.include_router(usuario_ruta, prefix="/api")
-app.include_router(rol_ruta, prefix="/api")
+app.include_router(auth_router, prefix="/api")
+app.include_router(perfil_router, prefix="/api")
+app.include_router(rol_router, prefix="/api")
+app.include_router(admin_router, prefix="/api")
 
-@app.get("/")
-def root():
-    return RedirectResponse(url="/interfaz/paginas/index.html")
-
-
+app.mount("/paginas", StaticFiles(directory="src/presentacion/interfaz/paginas"), name="paginas")
+app.mount("/css", StaticFiles(directory="src/presentacion/interfaz/css"), name="css")
+app.mount("/js", StaticFiles(directory="src/presentacion/interfaz/js"), name="js")

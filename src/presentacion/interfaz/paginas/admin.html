@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+  const token = localStorage.getItem("token");
+  const rol = (localStorage.getItem("rol") || "").toLowerCase().trim();
+
+  if (!token || rol !== "admin") {
+    window.location.replace("/paginas/login.html");
+  }</script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+
+  <div class="min-h-screen flex">
+    <aside class="hidden md:flex md:flex-col w-72 bg-slate-900 text-white">
+      <div class="p-6 border-b border-slate-700">
+        <h1 class="text-2xl font-bold">Sistema IS1</h1>
+        <p class="text-sm text-slate-400">Panel de Administración</p>
+      </div>
+
+      <nav class="flex-1 p-4 space-y-2">
+        <a href="#resumen" class="block rounded-lg px-4 py-3 bg-slate-800 hover:bg-slate-700 transition">Resumen</a>
+        <a href="#usuarios" class="block rounded-lg px-4 py-3 hover:bg-slate-800 transition">Usuarios</a>
+      </nav>
+
+      <div class="p-4 border-t border-slate-700">
+        <button id="btnSalir" class="w-full rounded-lg bg-red-600 px-4 py-2 font-medium hover:bg-red-700 transition">
+          Cerrar sesión
+        </button>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-4 md:p-8">
+      <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between mb-6">
+        <div>
+          <h2 class="text-3xl font-bold">Dashboard Admin</h2>
+          <p class="text-slate-600">Administración general del sistema</p>
+        </div>
+        <div class="rounded-xl bg-white px-4 py-3 shadow">
+          <p class="font-semibold" id="nombreUsuario">Administrador</p>
+          <p class="text-sm text-slate-500" id="rolUsuario">Rol: administrador</p>
+        </div>
+      </div>
+
+      <section id="resumen" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
+        <div class="rounded-2xl bg-white p-5 shadow hover:shadow-md transition">
+          <p class="text-sm text-slate-500">Usuarios</p>
+          <h3 class="text-3xl font-bold mt-2" id="totalUsuarios">0</h3>
+        </div>
+        <div class="rounded-2xl bg-white p-5 shadow hover:shadow-md transition">
+          <p class="text-sm text-slate-500">Activos</p>
+          <h3 class="text-3xl font-bold mt-2" id="totalActivos">0</h3>
+        </div>
+        <div class="rounded-2xl bg-white p-5 shadow hover:shadow-md transition">
+          <p class="text-sm text-slate-500">Inactivos</p>
+          <h3 class="text-3xl font-bold mt-2" id="totalInactivos">0</h3>
+        </div>
+        <div class="rounded-2xl bg-white p-5 shadow hover:shadow-md transition">
+          <p class="text-sm text-slate-500">Roles</p>
+          <h3 class="text-3xl font-bold mt-2" id="totalRoles">0</h3>
+        </div>
+      </section>
+
+      <section id="usuarios" class="bg-white rounded-2xl shadow p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-semibold">Usuarios registrados</h3>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-sm">
+            <thead>
+              <tr class="border-b text-left text-slate-500">
+                <th class="py-3 pr-4">ID</th>
+                <th class="py-3 pr-4">Nombre</th>
+                <th class="py-3 pr-4">Email</th>
+                <th class="py-3 pr-4">Rol</th>
+                <th class="py-3 pr-4">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tablaUsuarios"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/admin.js"></script>
+  <script src="/js/logout.js"></script>
+</body>
+</html>

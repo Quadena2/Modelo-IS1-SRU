@@ -1,51 +1,34 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registrar Usuario</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/base.css">
-    <link rel="stylesheet" href="../css/registro.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro</title>
+  <link rel="stylesheet" href="/css/estilo.css" />
 </head>
 <body>
-    <div class="registro-wrapper">
-        <div class="registro-box">
-            <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.5rem;">
-                <a href="index.html" class="back-link">← Volver</a>
-                <h2>Registrar Usuario</h2>
-            </div>
-            <div id="mensaje" class="mensaje"></div>
-            <form id="formRegistro" class="form-group">
-                <div class="form-field">
-                    <label>Nombre</label>
-                    <input type="text" id="nombre" placeholder="Juan"/>
-                </div>
-                <div class="form-field">
-                    <label>Apellido Paterno</label>
-                    <input type="text" id="apPaterno" placeholder="Pérez"/>
-                </div>
-                <div class="form-field">
-                    <label>Correo electrónico</label>
-                    <input type="email" id="email" placeholder="juan@correo.com"/>
-                </div>
-                <div class="form-field">
-                    <label>Contraseña</label>
-                    <input type="password" id="password" placeholder="••••••••"/>
-                </div>
-                <div class="form-field">
-                    <label>Rol</label>
-                    <select id="rol_id">
-                        <option value="">Cargando roles...</option>
-                    </select>
-                </div>
-                <div class="form-actions">
-                    <button type="submit" class="btn btn-primary">💾 Registrar</button>
-                </div>
-            </form>
-        </div>
-    </div>
-    <script src="../js/registro.js"></script>
+  <div class="container">
+    <h2>Registro de usuario</h2>
+
+    <form id="registroForm">
+      <input type="text" id="nombre" placeholder="Nombre" required />
+      <input type="text" id="apPaterno" placeholder="Apellido paterno" required />
+      <input type="text" id="apMaterno" placeholder="Apellido materno" required />
+      <input type="email" id="email" placeholder="Correo electrónico" required />
+      <input type="text" id="celular" placeholder="Celular" required />
+      <input type="password" id="password" placeholder="Contraseña" required />
+
+      <select id="rol_id" required>
+        <option value="">Seleccione un rol</option>
+      </select>
+
+      <button type="submit">Registrarse</button>
+    </form>
+
+    <p id="mensaje"></p>
+    <a href="/paginas/login.html">Ya tengo cuenta</a>
+  </div>
+
+  <script src="/js/Registro.js"></script>
 </body>
 </html>

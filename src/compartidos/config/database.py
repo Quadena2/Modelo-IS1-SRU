@@ -21,10 +21,13 @@ class Settings(BaseSettings):
     MAIL_FROM: str
     MAIL_PORT: int = 587
     MAIL_SERVER: str
+    MAIL_STARTTLS: bool
+    MAIL_SSL_TLS: bool
     FRONTEND_URL: str
 
     # token
     SECRET_KEY: str
+    ALGORITHM: str
     TOKEN_EXPIRE_MINUTES: int = 15
 
     # construccion de la conexion SQLAlchemy (dialect+driver://usuario:password@host:puerto/nombre_db)

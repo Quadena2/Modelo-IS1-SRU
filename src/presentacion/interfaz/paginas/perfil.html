@@ -1,0 +1,42 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfil</title>
+  <link rel="stylesheet" href="/css/estilo.css" />
+    <script>
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    window.location.replace("/paginas/login.html");
+  }
+</script>
+
+</head>
+<body>
+  <div class="container">
+    <h2>Mi perfil</h2>
+
+    <form id="perfilForm">
+      <input type="text" id="nombre" placeholder="Nombre" required />
+      <input type="text" id="apPaterno" placeholder="Apellido paterno" required />
+      <input type="text" id="apMaterno" placeholder="Apellido materno" required />
+      <input type="email" id="email" placeholder="Correo electrónico" readonly />
+      <input type="text" id="celular" placeholder="Celular" required />
+      <input type="text" id="rol" placeholder="Rol" readonly />
+      <input type="text" id="estado" placeholder="Estado" readonly />
+
+      <button type="submit">Guardar cambios</button>
+    </form>
+
+    <p id="mensaje"></p>
+    <button id="btnSalir" type="button">Cerrar sesión</button>
+  </div>
+
+  <script src="/js/Perfil.js"></script>
+  <script src="/js/logout.js"></script>
+</body>
+</html>
